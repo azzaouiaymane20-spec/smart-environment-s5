@@ -1,0 +1,2729 @@
+[
+  {
+    "id": "tab_smartenv_s5",
+    "type": "tab",
+    "label": "Smart Environment S5",
+    "disabled": false,
+    "info": "Chaîne complète Smart Environment S5 : MQTT -> Validation Edge -> Règles & RBE -> Dashboard 2.0 complet (3 salles, seuils dynamiques, JSON/Shadow, journal)"
+  },
+  {
+    "id": "cfg_mqtt_broker",
+    "type": "mqtt-broker",
+    "name": "Broker Mosquitto (Auth)",
+    "broker": "broker",
+    "port": "1883",
+    "clientid": "nodered-smartenv",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "info": "Connexion au broker (identifiants remplis automatiquement depuis .env)."
+  },
+  {
+    "id": "ui_base_smartenv",
+    "type": "ui-base",
+    "name": "SmartEnv S5 Dashboard",
+    "path": "/dashboard",
+    "includeClientData": true,
+    "acceptsClientConfig": [
+      "ui-notification",
+      "ui-control"
+    ],
+    "appIcon": "",
+    "showPathInSidebar": false,
+    "headerContent": "page",
+    "navigationStyle": "none",
+    "titleBarStyle": "default",
+    "showReconnectNotification": true,
+    "notificationDisplayTime": 1,
+    "showDisconnectNotification": true,
+    "allowInstall": false,
+    "info": "Réglages généraux du tableau de bord."
+  },
+  {
+    "id": "ui_theme_smartenv",
+    "type": "ui-theme",
+    "name": "SmartEnv Theme",
+    "colors": {
+      "surface": "#ffffff",
+      "primary": "#4f46e5",
+      "bgPage": "#f1f5f9",
+      "groupBg": "#ffffff",
+      "groupOutline": "#e2e8f0"
+    },
+    "sizes": {
+      "density": "default",
+      "pagePadding": "10px",
+      "groupGap": "10px",
+      "groupBorderRadius": "12px",
+      "widgetGap": "6px"
+    },
+    "info": "Couleurs et espacements."
+  },
+  {
+    "id": "ui_page_salles",
+    "type": "ui-page",
+    "name": "Simulateur 3 Salles",
+    "ui": "ui_base_smartenv",
+    "path": "/salles",
+    "icon": "home",
+    "layout": "grid",
+    "theme": "ui_theme_smartenv",
+    "order": 1,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": 0,
+        "cols": 6
+      },
+      {
+        "name": "Desktop",
+        "px": 900,
+        "cols": 18
+      }
+    ],
+    "info": "Page /dashboard/salles."
+  },
+  {
+    "id": "ui_grp_demo",
+    "type": "ui-group",
+    "name": "Contrôle & Démonstration",
+    "page": "ui_page_salles",
+    "width": "18",
+    "height": "1",
+    "order": 1,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default",
+    "info": "Fenêtre du tableau de bord : Contrôle & Démonstration"
+  },
+  {
+    "id": "ui_grp_b12",
+    "type": "ui-group",
+    "name": "Salle 1",
+    "page": "ui_page_salles",
+    "width": "6",
+    "height": "1",
+    "order": 2,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default",
+    "info": "Fenêtre du tableau de bord : Salle 1 (salle1)"
+  },
+  {
+    "id": "ui_grp_adm",
+    "type": "ui-group",
+    "name": "Salle 2",
+    "page": "ui_page_salles",
+    "width": "6",
+    "height": "1",
+    "order": 3,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default",
+    "info": "Fenêtre du tableau de bord : Salle 2 (salle2)"
+  },
+  {
+    "id": "ui_grp_labo",
+    "type": "ui-group",
+    "name": "Salle 3",
+    "page": "ui_page_salles",
+    "width": "6",
+    "height": "1",
+    "order": 4,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default",
+    "info": "Fenêtre du tableau de bord : Salle 3 (salle3)"
+  },
+  {
+    "id": "ui_grp_compare",
+    "type": "ui-group",
+    "name": "Comparaison temps réel des 3 salles",
+    "page": "ui_page_salles",
+    "width": "12",
+    "height": "1",
+    "order": 5,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default",
+    "info": "Fenêtre du tableau de bord : Comparaison temps réel des 3 salles"
+  },
+  {
+    "id": "ui_grp_seuils",
+    "type": "ui-group",
+    "name": "Seuils par salle",
+    "page": "ui_page_salles",
+    "width": "6",
+    "height": "1",
+    "order": 6,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default",
+    "info": "Fenêtre du tableau de bord : Seuils dynamiques (extension)"
+  },
+  {
+    "id": "ui_grp_shadow",
+    "type": "ui-group",
+    "name": "Trame JSON & Device Shadow",
+    "page": "ui_page_salles",
+    "width": "7",
+    "height": "1",
+    "order": 7,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default",
+    "info": "Fenêtre du tableau de bord : Trame JSON & Device Shadow"
+  },
+  {
+    "id": "ui_grp_logs",
+    "type": "ui-group",
+    "name": "Journal des événements, alertes et commandes",
+    "page": "ui_page_salles",
+    "width": "11",
+    "height": "1",
+    "order": 8,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default",
+    "info": "Fenêtre du tableau de bord : Journal des événements, alertes et commandes"
+  },
+  {
+    "id": "cmt_setup",
+    "type": "comment",
+    "z": "tab_smartenv_s5",
+    "name": "LIRE : suivre les blocs dans l'ordre 1 à 13",
+    "info": "Note explicative, sans traitement.",
+    "x": 530,
+    "y": 1701,
+    "wires": [],
+    "g": "grp_A5"
+  },
+  {
+    "id": "inj_init_defaults",
+    "type": "inject",
+    "z": "tab_smartenv_s5",
+    "name": "Initialiser valeurs par défaut",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "0.3",
+    "topic": "",
+    "payload": "init",
+    "payloadType": "str",
+    "x": 210,
+    "y": 132,
+    "wires": [
+      [
+        "fn_init_state"
+      ]
+    ],
+    "info": "Se déclenche une fois au démarrage pour initialiser les valeurs.",
+    "g": "grp_A0"
+  },
+  {
+    "id": "fn_init_state",
+    "type": "function",
+    "z": "tab_smartenv_s5",
+    "name": "Init seuils, métrique & journal",
+    "func": "// Au démarrage : texte et curseurs, journal, liste \"Salle à régler\"\nflow.set(\"seuil_room\", \"salle1\");\nconst journal = flow.get(\"ajouterLog\")(\"système\", \"COMMANDE\", \"Passerelle Node-RED prête : 3 salles surveillées.\");\nreturn [...flow.get(\"curseurs\")(), { payload: journal }, { payload: \"salle1\" }];",
+    "outputs": 6,
+    "x": 530,
+    "y": 132,
+    "wires": [
+      [
+        "ui_txt_seuils"
+      ],
+      [
+        "ui_sld_co2"
+      ],
+      [
+        "ui_sld_temp"
+      ],
+      [
+        "ui_sld_hum"
+      ],
+      [
+        "ui_tpl_logs"
+      ],
+      [
+        "ui_drop_seuil_room"
+      ]
+    ],
+    "info": "Initialise les seuils et le journal en mémoire.",
+    "initialize": "// PRÉPARATION (exécutée avant tout message) : réglages et fonctions partagés.\n// Ils sont écrits une seule fois ici puis réutilisés par les autres nœuds.\n\nflow.set(\"salles\", [\"salle1\", \"salle2\", \"salle3\"]);\n\n// Seuils de départ : attention puis critique, pour les 3 indicateurs\nconst DEFAUTS = { co2Warn: 900, co2Crit: 1200, tempWarn: 26, tempCrit: 29, humWarn: 65, humCrit: 75 };\nflow.set(\"defauts\", DEFAUTS);\nfor (const salle of flow.get(\"salles\")) flow.set(\"seuils_\" + salle, { ...DEFAUTS });\n\n// Liste du journal selon le filtre choisi\nflow.set(\"journal\", () => {\n    const filtre = flow.get(\"log_filter\") || \"all\";\n    return (flow.get(\"logs\") || []).filter(l => filtre === \"all\" || l.type.toLowerCase() === filtre);\n});\n\n// Ajoute un événement (30 conservés) et renvoie la liste à afficher\nflow.set(\"ajouterLog\", (room, type, message) => {\n    const logs = flow.get(\"logs\") || [];\n    logs.unshift({ time: new Date().toLocaleTimeString(\"fr-FR\"), room, type, message });\n    flow.set(\"logs\", logs.slice(0, 30));\n    return flow.get(\"journal\")();\n});\n\n// Texte des seuils de la salle choisie\nflow.set(\"resume\", () => {\n    const salle = flow.get(\"seuil_room\") || \"salle1\";\n    const s = flow.get(\"seuils_\" + salle);\n    return salle.replace(\"salle\", \"Salle \") + \" — CO₂ \" + s.co2Warn + \"/\" + s.co2Crit + \" ppm · Temp \" +\n        s.tempWarn + \"/\" + s.tempCrit + \" °C · Hum \" + s.humWarn + \"/\" + s.humCrit + \" %\";\n});\n\n// Valeurs des 4 sorties d'une salle (3 jauges + état) avec les couleurs de SES seuils\nflow.set(\"jauges\", d => {\n    const s = flow.get(\"seuils_\" + d.room_id);\n    const jauge = (valeur, min, warn, crit) => ({\n        payload: valeur,\n        ui_update: { segments: [{ from: min, color: \"#22c55e\" }, { from: warn, color: \"#f59e0b\" }, { from: crit, color: \"#ef4444\" }] }\n    });\n    return [\n        jauge(d.temperature, 15, s.tempWarn, s.tempCrit),\n        jauge(d.humidite, 0, s.humWarn, s.humCrit),\n        jauge(d.co2, 350, s.co2Warn, s.co2Crit),\n        { payload: d.etat.toUpperCase(), class: \"etat-\" + d.etat }\n    ];\n});\n\n// Trame JSON + Device Shadow d'une salle\nflow.set(\"trame\", salle => {\n    const mesure = flow.get(\"latest_\" + salle);\n    if (!mesure) return \"En attente de mesures...\";\n    return JSON.stringify({ telemetry: mesure, shadow: { state: {\n        desired: { ventilation: flow.get(\"desired_\" + salle) || mesure.ventilation },\n        reported: { ventilation: flow.get(\"reported_\" + salle) || mesure.ventilation }\n    } } }, null, 2);\n});\n\n// Texte des seuils + position des 3 curseurs de la salle choisie\nflow.set(\"curseurs\", () => {\n    const s = flow.get(\"seuils_\" + (flow.get(\"seuil_room\") || \"salle1\"));\n    return [{ payload: flow.get(\"resume\")() }, { payload: s.co2Crit }, { payload: s.tempCrit }, { payload: s.humCrit }];\n});\n\n// Change un seuil critique ; le seuil \"attention\" reste \"ecart\" en dessous\nflow.set(\"changerSeuil\", (critique, attention, ecart, valeur) => {\n    const salle = flow.get(\"seuil_room\") || \"salle1\";\n    const s = flow.get(\"seuils_\" + salle);\n    s[critique] = Number(valeur);\n    s[attention] = s[critique] - ecart;\n    flow.set(\"seuils_\" + salle, s);\n    return { payload: flow.get(\"resume\")() };\n});",
+    "g": "grp_A0"
+  },
+  {
+    "id": "mqtt_in_telemetry",
+    "type": "mqtt in",
+    "z": "tab_smartenv_s5",
+    "name": "Télémétrie 3 salles",
+    "topic": "env/+/telemetry",
+    "qos": "1",
+    "datatype": "utf8",
+    "broker": "cfg_mqtt_broker",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 210,
+    "y": 352,
+    "wires": [
+      [
+        "fn_edge_rules"
+      ]
+    ],
+    "info": "Abonné à env/+/telemetry : reçoit les mesures des 3 salles (+ = une salle quelconque).",
+    "g": "grp_A1"
+  },
+  {
+    "id": "fn_edge_rules",
+    "type": "function",
+    "z": "tab_smartenv_s5",
+    "name": "Passerelle Edge & Règles (3 salles)",
+    "func": "// RÔLE : valider la mesure, calculer l'état, commander la ventilation, préparer le SQL\n// SORTIES : 1-3 salles, 4 ordre, 5 courbe, 6 JSON, 7 journal, 8 SQL mesure, 9 SQL alerte\nconst ajouterLog = flow.get(\"ajouterLog\");\n\n// Erreur : on l'inscrit au journal (sortie 7) sans arrêter le système\nfunction rejeter(raison) {\n    node.warn(raison);\n    return [null, null, null, null, null, null, { payload: ajouterLog(\"passerelle\", \"ERREUR\", raison) }, null, null];\n}\n\n// 1. Validation de la trame\nlet d;\ntry {\n    d = typeof msg.payload === \"string\" ? JSON.parse(msg.payload) : msg.payload;\n} catch (e) {\n    return rejeter(\"JSON invalide rejeté : \" + e.message);\n}\nconst salle = d && d.room_id;\nif (!flow.get(\"salles\").includes(salle) || !d.device_id ||\n    ![d.temperature, d.humidite, d.co2].every(Number.isFinite)) {\n    return rejeter(\"Trame incomplète ou salle inconnue ignorée.\");\n}\n\n// 2. Comparaison avec les seuils de CETTE salle\nconst s = flow.get(\"seuils_\" + salle);\nconst mesures = [\n    { nom: \"co2\", v: d.co2, warn: s.co2Warn, crit: s.co2Crit },\n    { nom: \"temperature\", v: d.temperature, warn: s.tempWarn, crit: s.tempCrit },\n    { nom: \"humidite\", v: d.humidite, warn: s.humWarn, crit: s.humCrit }\n];\nconst critique = mesures.find(m => m.v >= m.crit);\nconst attention = mesures.find(m => m.v >= m.warn);\nconst etat = critique ? \"critique\" : attention ? \"attention\" : \"normal\";\nconst mesure = { ...d, etat };\nflow.set(\"latest_\" + salle, mesure);\n\n// 3. Alerte et journal, seulement quand l'état change\nconst ancien = flow.get(\"status_\" + salle) || \"normal\";\nflow.set(\"status_\" + salle, etat);\nlet journal = null;\nlet sqlAlerte = null;\nif (etat !== ancien) {\n    if (etat === \"normal\") {\n        journal = ajouterLog(salle, \"RETOUR\", \"Conditions revenues à la normale.\");\n    } else {\n        const cause = critique || attention;\n        const texte = \"État \" + etat.toUpperCase() + \" (CO₂=\" + d.co2 + \" ppm, T=\" + d.temperature + \" °C, H=\" + d.humidite + \" %)\";\n        journal = ajouterLog(salle, \"ALERTE\", texte);\n        sqlAlerte = {\n            query: \"INSERT INTO alerts (room_id, niveau, indicateur, valeur, message) VALUES ($1, $2, $3, $4, $5)\",\n            params: [salle, etat, cause.nom, cause.v, texte]\n        };\n    }\n}\n\n// 4. Ventilation automatique : ON si critique, OFF quand on est nettement revenu à la normale\nlet ordre = null;\nif (flow.get(\"manual_\" + salle) !== true) {\n    const calme = d.co2 < s.co2Warn - 100 && d.temperature < s.tempWarn - 1 && d.humidite < s.humWarn - 2;\n    const voulu = etat === \"critique\" ? \"ON\" : calme ? \"OFF\" : null;\n    if (voulu) {\n        flow.set(\"desired_\" + salle, voulu);\n        ordre = { topic: \"env/\" + salle + \"/cmd/ventilation\", payload: JSON.stringify({ state: voulu, origine: \"auto\" }) };\n    }\n}\n\n// 5. Courbe et trame JSON affichée\nconst courbe = { topic: d.nom, payload: mesure[flow.get(\"chart_metric\") || \"co2\"] };\nconst affichee = salle === (flow.get(\"inspected_room\") || \"salle1\");\nconst shadow = affichee ? { payload: flow.get(\"trame\")(salle) } : null;\n\n// 6. Enregistrement de la mesure\nconst sqlMesure = {\n    query: \"INSERT INTO telemetry (device_id, room_id, temperature, humidite, co2, etat, ventilation, horodatage) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)\",\n    params: [d.device_id, salle, d.temperature, d.humidite, d.co2, etat, d.ventilation || \"OFF\", d.horodatage || new Date().toISOString()]\n};\n\n// Seule la sortie de la salle concernée (1, 2 ou 3) reçoit la mesure\nconst parSalle = flow.get(\"salles\").map(id => id === salle ? { payload: mesure } : null);\nreturn [...parSalle, ordre, courbe, shadow, journal ? { payload: journal } : null, sqlMesure, sqlAlerte];",
+    "outputs": 9,
+    "noerr": 0,
+    "x": 530,
+    "y": 352,
+    "wires": [
+      [
+        "fn_split_b12"
+      ],
+      [
+        "fn_split_adm"
+      ],
+      [
+        "fn_split_lab"
+      ],
+      [
+        "rbe_cmd_filter"
+      ],
+      [
+        "ui_chart_compare"
+      ],
+      [
+        "ui_tpl_shadow"
+      ],
+      [
+        "ui_tpl_logs",
+        "dbg_alerts"
+      ],
+      [
+        "pg_write"
+      ],
+      [
+        "pg_write"
+      ]
+    ],
+    "info": "Cœur du projet : valide le JSON, calcule l'état, décide de la ventilation et prépare les requêtes SQL.",
+    "g": "grp_A1"
+  },
+  {
+    "id": "rbe_cmd_filter",
+    "type": "rbe",
+    "z": "tab_smartenv_s5",
+    "name": "Filtre changement d'état",
+    "func": "rbe",
+    "gap": "",
+    "start": "",
+    "inout": "out",
+    "septopics": true,
+    "property": "payload",
+    "topi": "topic",
+    "x": 1290,
+    "y": 961,
+    "wires": [
+      [
+        "fn_log_auto_cmd",
+        "mqtt_out_cmd",
+        "fn_sql_cmd"
+      ]
+    ],
+    "info": "Ne laisse passer un ordre que s'il change (évite de répéter ON toutes les 5 s).",
+    "g": "grp_B3"
+  },
+  {
+    "id": "fn_log_auto_cmd",
+    "type": "function",
+    "z": "tab_smartenv_s5",
+    "name": "Journaliser commande auto",
+    "func": "// Inscrit au journal un ordre automatique\nconst salle = msg.topic.split(\"/\")[1];\nconst ordre = JSON.parse(msg.payload).state;\nreturn { payload: flow.get(\"ajouterLog\")(salle, \"COMMANDE\", \"Règle auto : ventilation \" + ordre) };",
+    "outputs": 1,
+    "x": 1610,
+    "y": 985,
+    "wires": [
+      [
+        "ui_tpl_logs"
+      ]
+    ],
+    "info": "Ajoute les commandes automatiques au journal.",
+    "g": "grp_B3"
+  },
+  {
+    "id": "mqtt_out_cmd",
+    "type": "mqtt out",
+    "z": "tab_smartenv_s5",
+    "name": "Ordre Ventilation (Retain)",
+    "topic": "",
+    "qos": "1",
+    "retain": "true",
+    "broker": "cfg_mqtt_broker",
+    "x": 1610,
+    "y": 937,
+    "wires": [],
+    "info": "Publie l'ordre de ventilation (retenu : le simulateur le reçoit même après un redémarrage).",
+    "g": "grp_B3"
+  },
+  {
+    "id": "ui_drop_metric",
+    "type": "ui-dropdown",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_compare",
+    "name": "Métrique courbe",
+    "label": "Indicateur comparé (CO₂ par défaut)",
+    "order": 1,
+    "options": [
+      {
+        "label": "CO₂ (ppm)",
+        "value": "co2"
+      },
+      {
+        "label": "Température (°C)",
+        "value": "temperature"
+      },
+      {
+        "label": "Humidité (%)",
+        "value": "humidite"
+      }
+    ],
+    "payloadType": "str",
+    "x": 1290,
+    "y": 1351,
+    "wires": [
+      [
+        "fn_switch_metric"
+      ]
+    ],
+    "width": "0",
+    "height": "0",
+    "className": "",
+    "passthru": false,
+    "multiple": false,
+    "chips": false,
+    "clearable": false,
+    "typeIsComboBox": false,
+    "msgTrigger": "onChange",
+    "topic": "topic",
+    "topicType": "msg",
+    "info": "Choisit la grandeur affichée sur la courbe (CO2, température, humidité).",
+    "g": "grp_B5"
+  },
+  {
+    "id": "fn_switch_metric",
+    "type": "function",
+    "z": "tab_smartenv_s5",
+    "name": "Changer métrique courbe",
+    "func": "// Change l'indicateur de la courbe puis l'efface\nflow.set(\"chart_metric\", msg.payload || \"co2\");\nreturn { payload: [] };",
+    "outputs": 1,
+    "x": 1610,
+    "y": 1351,
+    "wires": [
+      [
+        "ui_chart_compare"
+      ]
+    ],
+    "info": "Change la grandeur de la courbe et vide les anciens points.",
+    "g": "grp_B5"
+  },
+  {
+    "id": "ui_chart_compare",
+    "type": "ui-chart",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_compare",
+    "name": "Évolution 3 salles",
+    "label": "",
+    "order": 2,
+    "chartType": "line",
+    "category": "topic",
+    "categoryType": "msg",
+    "xAxisProperty": "",
+    "xAxisPropertyType": "timestamp",
+    "xAxisType": "time",
+    "yAxisProperty": "payload",
+    "yAxisPropertyType": "msg",
+    "ymin": "",
+    "ymax": "",
+    "action": "append",
+    "removeOlder": 15,
+    "removeOlderUnit": "60",
+    "removeOlderPoints": "100",
+    "pointShape": "circle",
+    "showLegend": true,
+    "x": 1930,
+    "y": 1351,
+    "wires": [],
+    "width": "12",
+    "height": "6",
+    "className": "",
+    "xAxisLabel": "",
+    "xAxisFormat": "",
+    "xAxisFormatType": "auto",
+    "yAxisLabel": "",
+    "xmin": "",
+    "xmax": "",
+    "bins": 10,
+    "stackSeries": false,
+    "pointRadius": 4,
+    "colors": [
+      "#2563eb",
+      "#0d9488",
+      "#d97706",
+      "#2CA02C",
+      "#A347E1",
+      "#D62728",
+      "#FF9896",
+      "#9467BD",
+      "#C5B0D5"
+    ],
+    "textColor": [
+      "#666666"
+    ],
+    "textColorDefault": true,
+    "gridColor": [
+      "#e5e5e5"
+    ],
+    "gridColorDefault": true,
+    "interpolation": "linear",
+    "info": "Courbe temps réel : une couleur par salle.",
+    "g": "grp_B5"
+  },
+  {
+    "id": "ui_sld_co2",
+    "type": "ui-slider",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_seuils",
+    "name": "Seuil CO₂ Critique",
+    "label": "CO₂ critique (ppm)",
+    "order": 1,
+    "min": 850,
+    "max": 1600,
+    "step": 50,
+    "thumbLabel": "always",
+    "x": 210,
+    "y": 1452,
+    "wires": [
+      [
+        "fn_update_co2"
+      ]
+    ],
+    "width": "0",
+    "height": "0",
+    "className": "",
+    "passthru": false,
+    "outs": "end",
+    "topic": "topic",
+    "topicType": "msg",
+    "showTicks": false,
+    "showTextField": false,
+    "info": "Curseur du seuil critique de CO2 (commun aux 3 salles).",
+    "g": "grp_A4"
+  },
+  {
+    "id": "fn_update_co2",
+    "type": "function",
+    "z": "tab_smartenv_s5",
+    "name": "Maj seuil CO₂",
+    "func": "// Curseur CO₂ de la salle choisie (attention = critique - 250)\nreturn flow.get(\"changerSeuil\")(\"co2Crit\", \"co2Warn\", 250, msg.payload);",
+    "outputs": 1,
+    "x": 530,
+    "y": 1470,
+    "wires": [
+      [
+        "ui_txt_seuils"
+      ]
+    ],
+    "info": "Enregistre le nouveau seuil CO2.",
+    "g": "grp_A4"
+  },
+  {
+    "id": "ui_sld_temp",
+    "type": "ui-slider",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_seuils",
+    "name": "Seuil Temp Critique",
+    "label": "Température critique (°C)",
+    "order": 2,
+    "min": 25,
+    "max": 34,
+    "step": 0.5,
+    "thumbLabel": "always",
+    "x": 210,
+    "y": 1500,
+    "wires": [
+      [
+        "fn_update_temp"
+      ]
+    ],
+    "width": "0",
+    "height": "0",
+    "className": "",
+    "passthru": false,
+    "outs": "end",
+    "topic": "topic",
+    "topicType": "msg",
+    "showTicks": false,
+    "showTextField": false,
+    "info": "Curseur du seuil critique de température.",
+    "g": "grp_A4"
+  },
+  {
+    "id": "fn_update_temp",
+    "type": "function",
+    "z": "tab_smartenv_s5",
+    "name": "Maj seuil Temp",
+    "func": "// Curseur température de la salle choisie (attention = critique - 3)\nreturn flow.get(\"changerSeuil\")(\"tempCrit\", \"tempWarn\", 3, msg.payload);",
+    "outputs": 1,
+    "x": 530,
+    "y": 1518,
+    "wires": [
+      [
+        "ui_txt_seuils"
+      ]
+    ],
+    "info": "Enregistre le nouveau seuil de température.",
+    "g": "grp_A4"
+  },
+  {
+    "id": "ui_sld_hum",
+    "type": "ui-slider",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_seuils",
+    "name": "Seuil Humidité Critique",
+    "label": "Humidité critique (%)",
+    "order": 3,
+    "min": 50,
+    "max": 90,
+    "step": 1,
+    "thumbLabel": "always",
+    "x": 210,
+    "y": 1548,
+    "wires": [
+      [
+        "fn_update_hum"
+      ]
+    ],
+    "width": "0",
+    "height": "0",
+    "className": "",
+    "passthru": false,
+    "outs": "end",
+    "topic": "topic",
+    "topicType": "msg",
+    "showTicks": false,
+    "showTextField": false,
+    "info": "Curseur du seuil critique d'humidité.",
+    "g": "grp_A4"
+  },
+  {
+    "id": "fn_update_hum",
+    "type": "function",
+    "z": "tab_smartenv_s5",
+    "name": "Maj seuil Humidité",
+    "func": "// Curseur humidité de la salle choisie (attention = critique - 10)\nreturn flow.get(\"changerSeuil\")(\"humCrit\", \"humWarn\", 10, msg.payload);",
+    "outputs": 1,
+    "x": 530,
+    "y": 1566,
+    "wires": [
+      [
+        "ui_txt_seuils"
+      ]
+    ],
+    "info": "Enregistre le nouveau seuil d'humidité.",
+    "g": "grp_A4"
+  },
+  {
+    "id": "ui_txt_seuils",
+    "type": "ui-text",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_seuils",
+    "order": 4,
+    "name": "Seuils actifs",
+    "label": "Seuils actifs (Attention / Critique)",
+    "format": "{{msg.payload}}",
+    "layout": "col-center",
+    "x": 850,
+    "y": 1476,
+    "wires": [],
+    "width": "0",
+    "height": "0",
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "style": false,
+    "info": "Affiche les seuils actifs.",
+    "g": "grp_A4"
+  },
+  {
+    "id": "ui_drop_shadow_room",
+    "type": "ui-dropdown",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_shadow",
+    "name": "Salle JSON inspectée",
+    "label": "Salle affichée (Salle 1 par défaut)",
+    "order": 1,
+    "options": [
+      {
+        "label": "Salle 1",
+        "value": "salle1",
+        "type": "str"
+      },
+      {
+        "label": "Salle 2",
+        "value": "salle2",
+        "type": "str"
+      },
+      {
+        "label": "Salle 3",
+        "value": "salle3",
+        "type": "str"
+      }
+    ],
+    "payloadType": "str",
+    "x": 1290,
+    "y": 1486,
+    "wires": [
+      [
+        "fn_select_shadow_room"
+      ]
+    ],
+    "width": "0",
+    "height": "0",
+    "className": "",
+    "passthru": false,
+    "multiple": false,
+    "chips": false,
+    "clearable": false,
+    "typeIsComboBox": false,
+    "msgTrigger": "onChange",
+    "topic": "topic",
+    "topicType": "msg",
+    "info": "Choix de la salle dont on affiche le JSON.",
+    "g": "grp_B6"
+  },
+  {
+    "id": "fn_select_shadow_room",
+    "type": "function",
+    "z": "tab_smartenv_s5",
+    "name": "Afficher JSON salle choisie",
+    "func": "// Affiche la trame de la salle choisie\nflow.set(\"inspected_room\", msg.payload || \"salle1\");\nreturn { payload: flow.get(\"trame\")(flow.get(\"inspected_room\")) };",
+    "outputs": 1,
+    "x": 1610,
+    "y": 1486,
+    "wires": [
+      [
+        "ui_tpl_shadow"
+      ]
+    ],
+    "info": "Prépare le JSON et le shadow de la salle choisie.",
+    "g": "grp_B6"
+  },
+  {
+    "id": "ui_tpl_shadow",
+    "type": "ui-template",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_shadow",
+    "page": "",
+    "ui": "",
+    "name": "Trame JSON & Shadow",
+    "order": 2,
+    "format": "<!-- TRAME JSON : dernière mesure et Device Shadow de la salle choisie -->\n<pre style=\"background:#0f172a;color:#f1f5f9;padding:12px;border-radius:6px;font-size:12px;overflow:auto;max-height:280px;margin:0\">{{ msg?.payload || \"En attente de mesures...\" }}</pre>\n",
+    "x": 1930,
+    "y": 1486,
+    "wires": [],
+    "width": "0",
+    "height": "0",
+    "className": "",
+    "templateScope": "local",
+    "storeOutMessages": true,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "head": "",
+    "info": "Zone d'affichage de la trame JSON.",
+    "g": "grp_B6"
+  },
+  {
+    "id": "ui_drop_log_filter",
+    "type": "ui-dropdown",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_logs",
+    "name": "Filtre journal",
+    "label": "Filtrer les événements",
+    "order": 1,
+    "options": [
+      {
+        "label": "Tout afficher",
+        "value": "all"
+      },
+      {
+        "label": "Alertes",
+        "value": "alerte"
+      },
+      {
+        "label": "Commandes",
+        "value": "commande"
+      },
+      {
+        "label": "Erreurs",
+        "value": "erreur"
+      },
+      {
+        "label": "Retours à la normale",
+        "value": "retour"
+      }
+    ],
+    "payloadType": "str",
+    "x": 1290,
+    "y": 1645,
+    "wires": [
+      [
+        "fn_filter_logs"
+      ]
+    ],
+    "width": "0",
+    "height": "0",
+    "className": "",
+    "passthru": false,
+    "multiple": false,
+    "chips": false,
+    "clearable": false,
+    "typeIsComboBox": false,
+    "msgTrigger": "onChange",
+    "topic": "topic",
+    "topicType": "msg",
+    "info": "Filtre le journal par type d'événement.",
+    "g": "grp_B7"
+  },
+  {
+    "id": "fn_filter_logs",
+    "type": "function",
+    "z": "tab_smartenv_s5",
+    "name": "Filtrer journal",
+    "func": "// Mémorise le filtre choisi et renvoie la liste correspondante\nflow.set(\"log_filter\", msg.payload || \"all\");\nreturn { payload: flow.get(\"journal\")() };",
+    "outputs": 1,
+    "x": 1610,
+    "y": 1645,
+    "wires": [
+      [
+        "ui_tpl_logs"
+      ]
+    ],
+    "info": "Renvoie les lignes du journal qui correspondent au filtre.",
+    "g": "grp_B7"
+  },
+  {
+    "id": "ui_tpl_logs",
+    "type": "ui-template",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_logs",
+    "page": "",
+    "ui": "",
+    "name": "Tableau journal des événements",
+    "order": 2,
+    "format": "<!-- JOURNAL : tableau des événements, alimenté par le nœud \"Filtrer les événements\" -->\n<div style=\"max-height:280px;overflow:auto;border:1px solid #e2e8f0;border-radius:6px\">\n<table style=\"width:100%;border-collapse:collapse;font-size:12px;text-align:left\">\n  <thead>\n    <tr style=\"background:#f8fafc;border-bottom:1px solid #e2e8f0\">\n      <th style=\"padding:8px\">Heure</th>\n      <th style=\"padding:8px\">Salle</th>\n      <th style=\"padding:8px\">Type</th>\n      <th style=\"padding:8px\">Message</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr v-if=\"!Array.isArray(msg?.payload) || msg.payload.length === 0\">\n      <td colspan=\"4\" style=\"padding:16px;text-align:center;color:#64748b\">Aucun événement pour ce filtre.</td>\n    </tr>\n    <tr v-for=\"(item, i) in (Array.isArray(msg?.payload) ? msg.payload : [])\" :key=\"i\" style=\"border-bottom:1px solid #f1f5f9\">\n      <td style=\"padding:6px 8px;font-family:monospace;white-space:nowrap\">{{ item.time }}</td>\n      <td style=\"padding:6px 8px;font-family:monospace;white-space:nowrap\">{{ item.room }}</td>\n      <td style=\"padding:6px 8px;font-weight:600;white-space:nowrap\" :style=\"{ color: item.type === 'ALERTE' ? '#b91c1c' : (item.type === 'ERREUR' ? '#b45309' : (item.type === 'RETOUR' ? '#047857' : '#0f172a')) }\">{{ item.type }}</td>\n      <td style=\"padding:6px 8px\">{{ item.message }}</td>\n    </tr>\n  </tbody>\n</table>\n</div>\n",
+    "x": 1930,
+    "y": 1621,
+    "wires": [],
+    "width": "0",
+    "height": "0",
+    "className": "",
+    "templateScope": "local",
+    "storeOutMessages": true,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "head": "",
+    "info": "Tableau du journal. Contient aussi le style CSS de toute la page.",
+    "g": "grp_B7"
+  },
+  {
+    "id": "dbg_alerts",
+    "type": "debug",
+    "z": "tab_smartenv_s5",
+    "name": "Debug Alertes & Erreurs",
+    "active": true,
+    "complete": "payload",
+    "x": 1930,
+    "y": 1669,
+    "wires": [],
+    "info": "Affiche les alertes dans le panneau Debug.",
+    "g": "grp_B7"
+  },
+  {
+    "id": "ui_btn_pause",
+    "type": "ui-button",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_demo",
+    "name": "Mettre en pause",
+    "label": "Mettre en pause",
+    "order": 1,
+    "payload": "{\"action\":\"pause\"}",
+    "payloadType": "str",
+    "topic": "env/gateway/control",
+    "topicType": "str",
+    "x": 210,
+    "y": 1059,
+    "wires": [
+      [
+        "mqtt_out_demo"
+      ]
+    ],
+    "width": "3",
+    "height": "1",
+    "className": "se-simple",
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "icon": "",
+    "buttonColor": "",
+    "textColor": "",
+    "iconColor": "",
+    "enablePointerdown": false,
+    "enablePointerup": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "emulateClick": false,
+    "enableClick": true,
+    "iconPosition": "left",
+    "info": "Met le simulateur en pause.",
+    "g": "grp_A3"
+  },
+  {
+    "id": "ui_btn_resume",
+    "type": "ui-button",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_demo",
+    "name": "Reprendre",
+    "label": "Reprendre",
+    "order": 2,
+    "payload": "{\"action\":\"resume\"}",
+    "payloadType": "str",
+    "topic": "env/gateway/control",
+    "topicType": "str",
+    "x": 210,
+    "y": 1107,
+    "wires": [
+      [
+        "mqtt_out_demo"
+      ]
+    ],
+    "width": "3",
+    "height": "1",
+    "className": "se-simple",
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "icon": "",
+    "buttonColor": "",
+    "textColor": "",
+    "iconColor": "",
+    "enablePointerdown": false,
+    "enablePointerup": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "emulateClick": false,
+    "enableClick": true,
+    "iconPosition": "left",
+    "info": "Relance le simulateur.",
+    "g": "grp_A3"
+  },
+  {
+    "id": "ui_btn_spike",
+    "type": "ui-button",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_demo",
+    "name": "Simuler dégradation (Salle 1)",
+    "label": "Simuler dégradation (Salle 1)",
+    "order": 3,
+    "payload": "{}",
+    "payloadType": "str",
+    "topic": "env/salle1/simulate/spike",
+    "topicType": "str",
+    "x": 210,
+    "y": 1155,
+    "wires": [
+      [
+        "mqtt_out_demo"
+      ]
+    ],
+    "width": "4",
+    "height": "1",
+    "className": "se-danger",
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "icon": "",
+    "buttonColor": "",
+    "textColor": "",
+    "iconColor": "",
+    "enablePointerdown": false,
+    "enablePointerup": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "emulateClick": false,
+    "enableClick": true,
+    "iconPosition": "left",
+    "info": "Force des valeurs critiques dans la salle B12.",
+    "g": "grp_A3"
+  },
+  {
+    "id": "ui_btn_bad_json",
+    "type": "ui-button",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_demo",
+    "name": "Injecter JSON invalide",
+    "label": "Injecter JSON invalide",
+    "order": 4,
+    "payload": "{\"device_id\":\"capteur-salle1\",\"temperature\":",
+    "payloadType": "str",
+    "topic": "env/salle1/telemetry",
+    "topicType": "str",
+    "x": 210,
+    "y": 1203,
+    "wires": [
+      [
+        "mqtt_out_demo"
+      ]
+    ],
+    "width": "3",
+    "height": "1",
+    "className": "se-simple",
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "icon": "",
+    "buttonColor": "",
+    "textColor": "",
+    "iconColor": "",
+    "enablePointerdown": false,
+    "enablePointerup": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "emulateClick": false,
+    "enableClick": true,
+    "iconPosition": "left",
+    "info": "Envoie un JSON incomplet pour tester la gestion d'erreur.",
+    "g": "grp_A3"
+  },
+  {
+    "id": "ui_btn_reset",
+    "type": "ui-button",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_demo",
+    "name": "Réinitialiser",
+    "label": "Réinitialiser",
+    "order": 5,
+    "payload": "reset",
+    "payloadType": "str",
+    "topic": "env/gateway/control",
+    "topicType": "str",
+    "x": 210,
+    "y": 1251,
+    "wires": [
+      [
+        "fn_reset_all"
+      ]
+    ],
+    "width": "3",
+    "height": "1",
+    "className": "se-simple",
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "icon": "",
+    "buttonColor": "",
+    "textColor": "",
+    "iconColor": "",
+    "enablePointerdown": false,
+    "enablePointerup": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "emulateClick": false,
+    "enableClick": true,
+    "iconPosition": "left",
+    "info": "Remet la simulation et les seuils à zéro.",
+    "g": "grp_A3"
+  },
+  {
+    "id": "fn_reset_all",
+    "type": "function",
+    "z": "tab_smartenv_s5",
+    "name": "Réinitialiser simulation & seuils",
+    "func": "// Bouton Réinitialiser : valeurs de départ pour les 3 salles\n// SORTIES : 1 simulateur, 2 courbe, 3 texte, 4-6 curseurs, 7 journal, 8 filtre, 9 ordres OFF\nconst salles = flow.get(\"salles\");\nconst d = flow.get(\"defauts\");\nfor (const id of salles) {\n    flow.set(\"seuils_\" + id, { ...d });\n    flow.set(\"manual_\" + id, false);\n    flow.set(\"status_\" + id, \"normal\");\n    flow.set(\"desired_\" + id, \"OFF\");\n    flow.set(\"reported_\" + id, \"OFF\");\n}\nflow.set(\"seuil_room\", flow.get(\"seuil_room\") || \"salle1\");\nconst curseurs = flow.get(\"curseurs\")();\nconst topic = id => \"env/\" + id + \"/cmd/ventilation\";\nreturn [\n    { topic: \"env/gateway/control\", payload: JSON.stringify({ action: \"reset\" }) },\n    { payload: [] },\n    ...curseurs,\n    { payload: flow.get(\"ajouterLog\")(\"système\", \"RETOUR\", \"Simulation et seuils réinitialisés.\") },\n    salles.map(id => ({ reset: true, topic: topic(id) })),\n    salles.map(id => ({ topic: topic(id), payload: JSON.stringify({ state: \"OFF\", origine: \"auto\" }) }))\n];",
+    "outputs": 9,
+    "x": 530,
+    "y": 1155,
+    "wires": [
+      [
+        "mqtt_out_demo"
+      ],
+      [
+        "ui_chart_compare"
+      ],
+      [
+        "ui_txt_seuils"
+      ],
+      [
+        "ui_sld_co2"
+      ],
+      [
+        "ui_sld_temp"
+      ],
+      [
+        "ui_sld_hum"
+      ],
+      [
+        "ui_tpl_logs"
+      ],
+      [
+        "rbe_cmd_filter"
+      ],
+      [
+        "mqtt_out_cmd"
+      ]
+    ],
+    "info": "Remet les seuils, les modes et le simulateur à zéro.",
+    "g": "grp_A3"
+  },
+  {
+    "id": "mqtt_out_demo",
+    "type": "mqtt out",
+    "z": "tab_smartenv_s5",
+    "name": "Publication Démo / Contrôle",
+    "topic": "",
+    "qos": "1",
+    "retain": "false",
+    "broker": "cfg_mqtt_broker",
+    "x": 850,
+    "y": 1155,
+    "wires": [],
+    "info": "Publie les messages de démonstration (pause, dégradation, JSON invalide).",
+    "g": "grp_A3"
+  },
+  {
+    "id": "fn_split_b12",
+    "type": "function",
+    "z": "tab_smartenv_s5",
+    "name": "Métriques Salle 1",
+    "func": "// Sépare la mesure de la Salle 1 : température, humidité, CO₂, état\nreturn flow.get(\"jauges\")(msg.payload);",
+    "outputs": 4,
+    "x": 1290,
+    "y": 172,
+    "wires": [
+      [
+        "ui_g_b12_t"
+      ],
+      [
+        "ui_g_b12_h"
+      ],
+      [
+        "ui_g_b12_c"
+      ],
+      [
+        "ui_t_b12_e"
+      ]
+    ],
+    "info": "Sépare la mesure (Salle 1) vers les 3 jauges et l'état.",
+    "g": "grp_B0"
+  },
+  {
+    "id": "ui_g_b12_t",
+    "type": "ui-gauge",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_b12",
+    "name": "Salle 1 Temp",
+    "label": "Température (°C)",
+    "order": 1,
+    "min": 15,
+    "max": 40,
+    "gtype": "gauge-half",
+    "x": 1610,
+    "y": 100,
+    "wires": [],
+    "width": "2",
+    "height": "2",
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "gstyle": "needle",
+    "title": "Température (°C)",
+    "units": "°C",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": 15,
+        "color": "#22c55e"
+      },
+      {
+        "from": 26,
+        "color": "#f59e0b"
+      },
+      {
+        "from": 29,
+        "color": "#ef4444"
+      }
+    ],
+    "sizeThickness": 10,
+    "sizeGap": 2,
+    "sizeKeyThickness": 4,
+    "styleRounded": true,
+    "styleGlow": false,
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "info": "Jauge température - Salle 1 (vert normal, orange attention, rouge critique).",
+    "g": "grp_B0"
+  },
+  {
+    "id": "ui_g_b12_h",
+    "type": "ui-gauge",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_b12",
+    "name": "Salle 1 Hum",
+    "label": "Humidité (%)",
+    "order": 2,
+    "min": 0,
+    "max": 100,
+    "gtype": "gauge-half",
+    "x": 1610,
+    "y": 148,
+    "wires": [],
+    "width": "2",
+    "height": "2",
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "gstyle": "needle",
+    "title": "Humidité (%)",
+    "units": "%",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": 0,
+        "color": "#22c55e"
+      },
+      {
+        "from": 65,
+        "color": "#ef4444"
+      }
+    ],
+    "sizeThickness": 10,
+    "sizeGap": 2,
+    "sizeKeyThickness": 4,
+    "styleRounded": true,
+    "styleGlow": false,
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "info": "Jauge humidité - Salle 1 (vert normal, orange attention, rouge critique).",
+    "g": "grp_B0"
+  },
+  {
+    "id": "ui_g_b12_c",
+    "type": "ui-gauge",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_b12",
+    "name": "Salle 1 CO2",
+    "label": "CO₂ (ppm)",
+    "order": 3,
+    "min": 350,
+    "max": 2000,
+    "gtype": "gauge-half",
+    "x": 1610,
+    "y": 196,
+    "wires": [],
+    "width": "2",
+    "height": "2",
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "gstyle": "needle",
+    "title": "CO₂ (ppm)",
+    "units": "",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": 350,
+        "color": "#22c55e"
+      },
+      {
+        "from": 900,
+        "color": "#f59e0b"
+      },
+      {
+        "from": 1200,
+        "color": "#ef4444"
+      }
+    ],
+    "sizeThickness": 10,
+    "sizeGap": 2,
+    "sizeKeyThickness": 4,
+    "styleRounded": true,
+    "styleGlow": false,
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "info": "Jauge CO2 - Salle 1 (vert normal, orange attention, rouge critique).",
+    "g": "grp_B0"
+  },
+  {
+    "id": "ui_t_b12_e",
+    "type": "ui-text",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_b12",
+    "order": 4,
+    "name": "Salle 1 État",
+    "label": "État",
+    "format": "{{msg.payload}}",
+    "layout": "col-center",
+    "x": 1610,
+    "y": 244,
+    "wires": [],
+    "width": "3",
+    "height": "1",
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "style": false,
+    "info": "État de la salle : Salle 1.",
+    "g": "grp_B0"
+  },
+  {
+    "id": "fn_split_adm",
+    "type": "function",
+    "z": "tab_smartenv_s5",
+    "name": "Métriques Salle 2",
+    "func": "// Sépare la mesure de la Salle 2 : température, humidité, CO₂, état\nreturn flow.get(\"jauges\")(msg.payload);",
+    "outputs": 4,
+    "x": 1290,
+    "y": 451,
+    "wires": [
+      [
+        "ui_g_adm_t"
+      ],
+      [
+        "ui_g_adm_h"
+      ],
+      [
+        "ui_g_adm_c"
+      ],
+      [
+        "ui_t_adm_e"
+      ]
+    ],
+    "info": "Sépare la mesure (Salle 2) vers les 3 jauges et l'état.",
+    "g": "grp_B1"
+  },
+  {
+    "id": "ui_g_adm_t",
+    "type": "ui-gauge",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_adm",
+    "name": "Salle 2 Temp",
+    "label": "Température (°C)",
+    "order": 1,
+    "min": 15,
+    "max": 40,
+    "gtype": "gauge-half",
+    "x": 1610,
+    "y": 379,
+    "wires": [],
+    "width": "2",
+    "height": "2",
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "gstyle": "needle",
+    "title": "Température (°C)",
+    "units": "°C",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": 15,
+        "color": "#22c55e"
+      },
+      {
+        "from": 26,
+        "color": "#f59e0b"
+      },
+      {
+        "from": 29,
+        "color": "#ef4444"
+      }
+    ],
+    "sizeThickness": 10,
+    "sizeGap": 2,
+    "sizeKeyThickness": 4,
+    "styleRounded": true,
+    "styleGlow": false,
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "info": "Jauge température - Salle 2 (vert normal, orange attention, rouge critique).",
+    "g": "grp_B1"
+  },
+  {
+    "id": "ui_g_adm_h",
+    "type": "ui-gauge",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_adm",
+    "name": "Salle 2 Hum",
+    "label": "Humidité (%)",
+    "order": 2,
+    "min": 0,
+    "max": 100,
+    "gtype": "gauge-half",
+    "x": 1610,
+    "y": 427,
+    "wires": [],
+    "width": "2",
+    "height": "2",
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "gstyle": "needle",
+    "title": "Humidité (%)",
+    "units": "%",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": 0,
+        "color": "#22c55e"
+      },
+      {
+        "from": 65,
+        "color": "#ef4444"
+      }
+    ],
+    "sizeThickness": 10,
+    "sizeGap": 2,
+    "sizeKeyThickness": 4,
+    "styleRounded": true,
+    "styleGlow": false,
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "info": "Jauge humidité - Salle 2 (vert normal, orange attention, rouge critique).",
+    "g": "grp_B1"
+  },
+  {
+    "id": "ui_g_adm_c",
+    "type": "ui-gauge",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_adm",
+    "name": "Salle 2 CO2",
+    "label": "CO₂ (ppm)",
+    "order": 3,
+    "min": 350,
+    "max": 2000,
+    "gtype": "gauge-half",
+    "x": 1610,
+    "y": 475,
+    "wires": [],
+    "width": "2",
+    "height": "2",
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "gstyle": "needle",
+    "title": "CO₂ (ppm)",
+    "units": "",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": 350,
+        "color": "#22c55e"
+      },
+      {
+        "from": 900,
+        "color": "#f59e0b"
+      },
+      {
+        "from": 1200,
+        "color": "#ef4444"
+      }
+    ],
+    "sizeThickness": 10,
+    "sizeGap": 2,
+    "sizeKeyThickness": 4,
+    "styleRounded": true,
+    "styleGlow": false,
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "info": "Jauge CO2 - Salle 2 (vert normal, orange attention, rouge critique).",
+    "g": "grp_B1"
+  },
+  {
+    "id": "ui_t_adm_e",
+    "type": "ui-text",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_adm",
+    "order": 4,
+    "name": "Salle 2 État",
+    "label": "État",
+    "format": "{{msg.payload}}",
+    "layout": "col-center",
+    "x": 1610,
+    "y": 523,
+    "wires": [],
+    "width": "3",
+    "height": "1",
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "style": false,
+    "info": "État de la salle : Salle 2.",
+    "g": "grp_B1"
+  },
+  {
+    "id": "fn_split_lab",
+    "type": "function",
+    "z": "tab_smartenv_s5",
+    "name": "Métriques Salle 3",
+    "func": "// Sépare la mesure de la Salle 3 : température, humidité, CO₂, état\nreturn flow.get(\"jauges\")(msg.payload);",
+    "outputs": 4,
+    "x": 1290,
+    "y": 730,
+    "wires": [
+      [
+        "ui_g_lab_t"
+      ],
+      [
+        "ui_g_lab_h"
+      ],
+      [
+        "ui_g_lab_c"
+      ],
+      [
+        "ui_t_lab_e"
+      ]
+    ],
+    "info": "Sépare la mesure (Salle 3) vers les 3 jauges et l'état.",
+    "g": "grp_B2"
+  },
+  {
+    "id": "ui_g_lab_t",
+    "type": "ui-gauge",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_labo",
+    "name": "Salle 3 Temp",
+    "label": "Température (°C)",
+    "order": 1,
+    "min": 15,
+    "max": 40,
+    "gtype": "gauge-half",
+    "x": 1610,
+    "y": 658,
+    "wires": [],
+    "width": "2",
+    "height": "2",
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "gstyle": "needle",
+    "title": "Température (°C)",
+    "units": "°C",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": 15,
+        "color": "#22c55e"
+      },
+      {
+        "from": 26,
+        "color": "#f59e0b"
+      },
+      {
+        "from": 29,
+        "color": "#ef4444"
+      }
+    ],
+    "sizeThickness": 10,
+    "sizeGap": 2,
+    "sizeKeyThickness": 4,
+    "styleRounded": true,
+    "styleGlow": false,
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "info": "Jauge température - Salle 3 (vert normal, orange attention, rouge critique).",
+    "g": "grp_B2"
+  },
+  {
+    "id": "ui_g_lab_h",
+    "type": "ui-gauge",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_labo",
+    "name": "Salle 3 Hum",
+    "label": "Humidité (%)",
+    "order": 2,
+    "min": 0,
+    "max": 100,
+    "gtype": "gauge-half",
+    "x": 1610,
+    "y": 706,
+    "wires": [],
+    "width": "2",
+    "height": "2",
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "gstyle": "needle",
+    "title": "Humidité (%)",
+    "units": "%",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": 0,
+        "color": "#22c55e"
+      },
+      {
+        "from": 65,
+        "color": "#ef4444"
+      }
+    ],
+    "sizeThickness": 10,
+    "sizeGap": 2,
+    "sizeKeyThickness": 4,
+    "styleRounded": true,
+    "styleGlow": false,
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "info": "Jauge humidité - Salle 3 (vert normal, orange attention, rouge critique).",
+    "g": "grp_B2"
+  },
+  {
+    "id": "ui_g_lab_c",
+    "type": "ui-gauge",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_labo",
+    "name": "Salle 3 CO2",
+    "label": "CO₂ (ppm)",
+    "order": 3,
+    "min": 350,
+    "max": 2000,
+    "gtype": "gauge-half",
+    "x": 1610,
+    "y": 754,
+    "wires": [],
+    "width": "2",
+    "height": "2",
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "gstyle": "needle",
+    "title": "CO₂ (ppm)",
+    "units": "",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": 350,
+        "color": "#22c55e"
+      },
+      {
+        "from": 900,
+        "color": "#f59e0b"
+      },
+      {
+        "from": 1200,
+        "color": "#ef4444"
+      }
+    ],
+    "sizeThickness": 10,
+    "sizeGap": 2,
+    "sizeKeyThickness": 4,
+    "styleRounded": true,
+    "styleGlow": false,
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "info": "Jauge CO2 - Salle 3 (vert normal, orange attention, rouge critique).",
+    "g": "grp_B2"
+  },
+  {
+    "id": "ui_t_lab_e",
+    "type": "ui-text",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_labo",
+    "order": 4,
+    "name": "Salle 3 État",
+    "label": "État",
+    "format": "{{msg.payload}}",
+    "layout": "col-center",
+    "x": 1610,
+    "y": 802,
+    "wires": [],
+    "width": "3",
+    "height": "1",
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "style": false,
+    "info": "État de la salle : Salle 3.",
+    "g": "grp_B2"
+  },
+  {
+    "id": "mqtt_in_act_state",
+    "type": "mqtt in",
+    "z": "tab_smartenv_s5",
+    "name": "Retour d'état actionneurs",
+    "topic": "env/+/actuator/state",
+    "qos": "1",
+    "datatype": "json",
+    "broker": "cfg_mqtt_broker",
+    "x": 1290,
+    "y": 1168,
+    "wires": [
+      [
+        "fn_route_act_state"
+      ]
+    ],
+    "info": "Reçoit l'état réel de la ventilation renvoyé par le simulateur.",
+    "g": "grp_B4"
+  },
+  {
+    "id": "fn_route_act_state",
+    "type": "function",
+    "z": "tab_smartenv_s5",
+    "name": "Router état ventilation",
+    "func": "// Mémorise l'état réel du ventilateur et l'affiche dans la fenêtre de sa salle\nconst d = msg.payload;\nif (!d || !d.room_id) return null;\nflow.set(\"reported_\" + d.room_id, d.ventilation);\nconst mode = flow.get(\"manual_\" + d.room_id) ? \"MANUEL\" : \"AUTO\";\nreturn flow.get(\"salles\").map(id => id === d.room_id ? { payload: d.ventilation + \" (\" + mode + \")\" } : null);",
+    "outputs": 3,
+    "x": 1610,
+    "y": 1168,
+    "wires": [
+      [
+        "ui_v_b12"
+      ],
+      [
+        "ui_v_adm"
+      ],
+      [
+        "ui_v_lab"
+      ]
+    ],
+    "info": "Mémorise cet état réel (reported).",
+    "g": "grp_B4"
+  },
+  {
+    "id": "ui_v_b12",
+    "type": "ui-text",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_b12",
+    "order": 5,
+    "name": "Ventilation Salle 1",
+    "label": "Ventilation",
+    "format": "{{msg.payload}}",
+    "layout": "col-center",
+    "x": 1930,
+    "y": 1120,
+    "wires": [],
+    "width": "3",
+    "height": "1",
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "style": false,
+    "info": "État réel de la ventilation : Salle 1.",
+    "g": "grp_B4"
+  },
+  {
+    "id": "ui_v_adm",
+    "type": "ui-text",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_adm",
+    "order": 5,
+    "name": "Ventilation Salle 2",
+    "label": "Ventilation",
+    "format": "{{msg.payload}}",
+    "layout": "col-center",
+    "x": 1930,
+    "y": 1168,
+    "wires": [],
+    "width": "3",
+    "height": "1",
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "style": false,
+    "info": "État réel de la ventilation : Salle 2.",
+    "g": "grp_B4"
+  },
+  {
+    "id": "ui_v_lab",
+    "type": "ui-text",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_labo",
+    "order": 5,
+    "name": "Ventilation Salle 3",
+    "label": "Ventilation",
+    "format": "{{msg.payload}}",
+    "layout": "col-center",
+    "x": 1930,
+    "y": 1216,
+    "wires": [],
+    "width": "3",
+    "height": "1",
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "style": false,
+    "info": "État réel de la ventilation : Salle 3.",
+    "g": "grp_B4"
+  },
+  {
+    "id": "btn_b12_on",
+    "type": "ui-button",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_b12",
+    "name": "Salle 1 Forcer ON",
+    "label": "ON",
+    "order": 6,
+    "payload": "{\"room\":\"salle1\",\"state\":\"ON\"}",
+    "payloadType": "json",
+    "x": 210,
+    "y": 540,
+    "wires": [
+      [
+        "fn_manual_ctrl"
+      ]
+    ],
+    "width": "2",
+    "height": "1",
+    "className": "se-on",
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "icon": "",
+    "buttonColor": "",
+    "textColor": "",
+    "iconColor": "",
+    "enablePointerdown": false,
+    "enablePointerup": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "emulateClick": false,
+    "enableClick": true,
+    "iconPosition": "left",
+    "topicType": "str",
+    "info": "Force la ventilation ON (mode manuel) : Salle 1.",
+    "g": "grp_A2"
+  },
+  {
+    "id": "btn_b12_off",
+    "type": "ui-button",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_b12",
+    "name": "Salle 1 Forcer OFF",
+    "label": "OFF",
+    "order": 7,
+    "payload": "{\"room\":\"salle1\",\"state\":\"OFF\"}",
+    "payloadType": "json",
+    "x": 210,
+    "y": 588,
+    "wires": [
+      [
+        "fn_manual_ctrl"
+      ]
+    ],
+    "width": "2",
+    "height": "1",
+    "className": "se-off",
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "icon": "",
+    "buttonColor": "",
+    "textColor": "",
+    "iconColor": "",
+    "enablePointerdown": false,
+    "enablePointerup": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "emulateClick": false,
+    "enableClick": true,
+    "iconPosition": "left",
+    "topicType": "str",
+    "info": "Force la ventilation OFF (mode manuel) : Salle 1.",
+    "g": "grp_A2"
+  },
+  {
+    "id": "btn_b12_auto",
+    "type": "ui-button",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_b12",
+    "name": "Salle 1 Mode Auto",
+    "label": "Auto",
+    "order": 8,
+    "payload": "{\"room\":\"salle1\",\"auto\":true}",
+    "payloadType": "json",
+    "x": 210,
+    "y": 636,
+    "wires": [
+      [
+        "fn_manual_ctrl"
+      ]
+    ],
+    "width": "2",
+    "height": "1",
+    "className": "se-auto",
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "icon": "",
+    "buttonColor": "",
+    "textColor": "",
+    "iconColor": "",
+    "enablePointerdown": false,
+    "enablePointerup": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "emulateClick": false,
+    "enableClick": true,
+    "iconPosition": "left",
+    "topicType": "str",
+    "info": "Revient aux règles automatiques : Salle 1.",
+    "g": "grp_A2"
+  },
+  {
+    "id": "btn_adm_on",
+    "type": "ui-button",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_adm",
+    "name": "Salle 2 Forcer ON",
+    "label": "ON",
+    "order": 6,
+    "payload": "{\"room\":\"salle2\",\"state\":\"ON\"}",
+    "payloadType": "json",
+    "x": 210,
+    "y": 684,
+    "wires": [
+      [
+        "fn_manual_ctrl"
+      ]
+    ],
+    "width": "2",
+    "height": "1",
+    "className": "se-on",
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "icon": "",
+    "buttonColor": "",
+    "textColor": "",
+    "iconColor": "",
+    "enablePointerdown": false,
+    "enablePointerup": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "emulateClick": false,
+    "enableClick": true,
+    "iconPosition": "left",
+    "topicType": "str",
+    "info": "Force la ventilation ON (mode manuel) : Salle 2.",
+    "g": "grp_A2"
+  },
+  {
+    "id": "btn_adm_off",
+    "type": "ui-button",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_adm",
+    "name": "Salle 2 Forcer OFF",
+    "label": "OFF",
+    "order": 7,
+    "payload": "{\"room\":\"salle2\",\"state\":\"OFF\"}",
+    "payloadType": "json",
+    "x": 210,
+    "y": 732,
+    "wires": [
+      [
+        "fn_manual_ctrl"
+      ]
+    ],
+    "width": "2",
+    "height": "1",
+    "className": "se-off",
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "icon": "",
+    "buttonColor": "",
+    "textColor": "",
+    "iconColor": "",
+    "enablePointerdown": false,
+    "enablePointerup": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "emulateClick": false,
+    "enableClick": true,
+    "iconPosition": "left",
+    "topicType": "str",
+    "info": "Force la ventilation OFF (mode manuel) : Salle 2.",
+    "g": "grp_A2"
+  },
+  {
+    "id": "btn_adm_auto",
+    "type": "ui-button",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_adm",
+    "name": "Salle 2 Mode Auto",
+    "label": "Auto",
+    "order": 8,
+    "payload": "{\"room\":\"salle2\",\"auto\":true}",
+    "payloadType": "json",
+    "x": 210,
+    "y": 780,
+    "wires": [
+      [
+        "fn_manual_ctrl"
+      ]
+    ],
+    "width": "2",
+    "height": "1",
+    "className": "se-auto",
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "icon": "",
+    "buttonColor": "",
+    "textColor": "",
+    "iconColor": "",
+    "enablePointerdown": false,
+    "enablePointerup": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "emulateClick": false,
+    "enableClick": true,
+    "iconPosition": "left",
+    "topicType": "str",
+    "info": "Revient aux règles automatiques : Salle 2.",
+    "g": "grp_A2"
+  },
+  {
+    "id": "btn_lab_on",
+    "type": "ui-button",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_labo",
+    "name": "Salle 3 Forcer ON",
+    "label": "ON",
+    "order": 6,
+    "payload": "{\"room\":\"salle3\",\"state\":\"ON\"}",
+    "payloadType": "json",
+    "x": 210,
+    "y": 828,
+    "wires": [
+      [
+        "fn_manual_ctrl"
+      ]
+    ],
+    "width": "2",
+    "height": "1",
+    "className": "se-on",
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "icon": "",
+    "buttonColor": "",
+    "textColor": "",
+    "iconColor": "",
+    "enablePointerdown": false,
+    "enablePointerup": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "emulateClick": false,
+    "enableClick": true,
+    "iconPosition": "left",
+    "topicType": "str",
+    "info": "Force la ventilation ON (mode manuel) : Salle 3.",
+    "g": "grp_A2"
+  },
+  {
+    "id": "btn_lab_off",
+    "type": "ui-button",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_labo",
+    "name": "Salle 3 Forcer OFF",
+    "label": "OFF",
+    "order": 7,
+    "payload": "{\"room\":\"salle3\",\"state\":\"OFF\"}",
+    "payloadType": "json",
+    "x": 210,
+    "y": 876,
+    "wires": [
+      [
+        "fn_manual_ctrl"
+      ]
+    ],
+    "width": "2",
+    "height": "1",
+    "className": "se-off",
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "icon": "",
+    "buttonColor": "",
+    "textColor": "",
+    "iconColor": "",
+    "enablePointerdown": false,
+    "enablePointerup": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "emulateClick": false,
+    "enableClick": true,
+    "iconPosition": "left",
+    "topicType": "str",
+    "info": "Force la ventilation OFF (mode manuel) : Salle 3.",
+    "g": "grp_A2"
+  },
+  {
+    "id": "btn_lab_auto",
+    "type": "ui-button",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_labo",
+    "name": "Salle 3 Mode Auto",
+    "label": "Auto",
+    "order": 8,
+    "payload": "{\"room\":\"salle3\",\"auto\":true}",
+    "payloadType": "json",
+    "x": 210,
+    "y": 924,
+    "wires": [
+      [
+        "fn_manual_ctrl"
+      ]
+    ],
+    "width": "2",
+    "height": "1",
+    "className": "se-auto",
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "icon": "",
+    "buttonColor": "",
+    "textColor": "",
+    "iconColor": "",
+    "enablePointerdown": false,
+    "enablePointerup": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "emulateClick": false,
+    "enableClick": true,
+    "iconPosition": "left",
+    "topicType": "str",
+    "info": "Revient aux règles automatiques : Salle 3.",
+    "g": "grp_A2"
+  },
+  {
+    "id": "fn_manual_ctrl",
+    "type": "function",
+    "z": "tab_smartenv_s5",
+    "name": "Gérer Mode Manuel / Auto",
+    "func": "// Boutons ON / OFF / Auto d'une salle\n// SORTIES : 1 ordre (MQTT + SQL), 2 journal, 3 réarmement du filtre, 4 affichage\nconst p = typeof msg.payload === \"string\" ? JSON.parse(msg.payload) : msg.payload;\nconst salle = p.room;\nconst actuel = { payload: { room_id: salle, ventilation: flow.get(\"reported_\" + salle) || \"OFF\" } };\nflow.set(\"manual_\" + salle, !p.auto);\n\nif (p.auto) {\n    const journal = flow.get(\"ajouterLog\")(salle, \"COMMANDE\", \"Retour au mode AUTOMATIQUE.\");\n    return [null, { payload: journal }, { reset: true, topic: \"env/\" + salle + \"/cmd/ventilation\" }, actuel];\n}\nflow.set(\"desired_\" + salle, p.state);\nconst ordre = { topic: \"env/\" + salle + \"/cmd/ventilation\", payload: JSON.stringify({ state: p.state, origine: \"manuel\" }) };\nconst journal = flow.get(\"ajouterLog\")(salle, \"COMMANDE\", \"Commande manuelle : ventilation \" + p.state + \".\");\nreturn [ordre, { payload: journal }, null, actuel];",
+    "outputs": 4,
+    "x": 530,
+    "y": 732,
+    "wires": [
+      [
+        "mqtt_out_cmd",
+        "fn_sql_cmd"
+      ],
+      [
+        "ui_tpl_logs"
+      ],
+      [
+        "rbe_cmd_filter"
+      ],
+      [
+        "fn_route_act_state"
+      ]
+    ],
+    "info": "Boutons Forcer ON / OFF et Mode Automatique.",
+    "g": "grp_A2"
+  },
+  {
+    "id": "cfg_pg",
+    "type": "postgreSQLConfig",
+    "name": "PostgreSQL SmartEnv",
+    "host": "postgres",
+    "hostFieldType": "str",
+    "port": "5432",
+    "portFieldType": "num",
+    "database": "POSTGRES_DB",
+    "databaseFieldType": "env",
+    "ssl": "false",
+    "sslFieldType": "bool",
+    "max": "10",
+    "maxFieldType": "num",
+    "idle": "30000",
+    "idleFieldType": "num",
+    "connectionTimeout": "10000",
+    "connectionTimeoutFieldType": "num",
+    "userFieldType": "env",
+    "userEnv": "POSTGRES_USER",
+    "passwordFieldType": "env",
+    "passwordEnv": "POSTGRES_PASSWORD",
+    "applicationName": "",
+    "applicationNameType": "str",
+    "info": "Connexion à PostgreSQL (identifiants lus dans .env)."
+  },
+  {
+    "id": "pg_write",
+    "type": "postgresql",
+    "name": "Ecriture PostgreSQL",
+    "query": "",
+    "postgreSQLConfig": "cfg_pg",
+    "split": false,
+    "rowsPerMsg": "1",
+    "outputs": 1,
+    "wires": [
+      []
+    ],
+    "x": 1610,
+    "y": 1804,
+    "z": "tab_smartenv_s5",
+    "info": "Exécute les requêtes SQL dans PostgreSQL.",
+    "g": "grp_B8"
+  },
+  {
+    "id": "fn_sql_cmd",
+    "type": "function",
+    "name": "SQL commande",
+    "outputs": 1,
+    "wires": [
+      [
+        "pg_write"
+      ]
+    ],
+    "x": 1290,
+    "y": 1804,
+    "func": "// Enregistre un ordre de ventilation dans la table commands\nconst p = typeof msg.payload === \"string\" ? JSON.parse(msg.payload) : msg.payload;\nreturn {\n    query: \"INSERT INTO commands (room_id, ordre, origine) VALUES ($1, $2, $3)\",\n    params: [msg.topic.split(\"/\")[1], p.state, p.origine]\n};",
+    "z": "tab_smartenv_s5",
+    "info": "Prépare l'enregistrement de la commande dans la table commands.",
+    "g": "grp_B8"
+  },
+  {
+    "id": "ui_drop_seuil_room",
+    "type": "ui-dropdown",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_seuils",
+    "name": "Salle à régler",
+    "label": "Salle à régler",
+    "order": 0,
+    "options": [
+      {
+        "label": "Salle 1",
+        "value": "salle1",
+        "type": "str"
+      },
+      {
+        "label": "Salle 2",
+        "value": "salle2",
+        "type": "str"
+      },
+      {
+        "label": "Salle 3",
+        "value": "salle3",
+        "type": "str"
+      }
+    ],
+    "payloadType": "str",
+    "x": 210,
+    "y": 1404,
+    "wires": [
+      [
+        "fn_select_seuil_room"
+      ]
+    ],
+    "width": "0",
+    "height": "0",
+    "className": "",
+    "passthru": false,
+    "multiple": false,
+    "chips": false,
+    "clearable": false,
+    "typeIsComboBox": false,
+    "msgTrigger": "onChange",
+    "topic": "topic",
+    "topicType": "msg",
+    "info": "Choix de la salle dont on règle les seuils.",
+    "g": "grp_A4"
+  },
+  {
+    "id": "fn_select_seuil_room",
+    "type": "function",
+    "z": "tab_smartenv_s5",
+    "name": "Choisir la salle à régler",
+    "outputs": 4,
+    "x": 530,
+    "y": 1404,
+    "wires": [
+      [
+        "ui_txt_seuils"
+      ],
+      [
+        "ui_sld_co2"
+      ],
+      [
+        "ui_sld_temp"
+      ],
+      [
+        "ui_sld_hum"
+      ]
+    ],
+    "info": "Affiche dans les curseurs les seuils de la salle choisie.",
+    "func": "// Affiche les seuils de la salle choisie\nflow.set(\"seuil_room\", msg.payload);\nreturn flow.get(\"curseurs\")();",
+    "g": "grp_A4"
+  },
+  {
+    "id": "ui_tpl_style",
+    "type": "ui-template",
+    "z": "tab_smartenv_s5",
+    "group": "ui_grp_demo",
+    "page": "",
+    "ui": "",
+    "name": "Style + Déconnexion",
+    "order": 6,
+    "format": "<!-- Bouton de déconnexion -->\n<a class=\"logout\" href=\"/dashboard/logout\">Déconnexion</a>\n\n<!-- STYLE DE TOUTE LA PAGE : couleurs, tailles et boutons -->\n<style>\n/* Fenêtres */\n.nrdb-ui-group .v-card { border-radius: 12px; box-shadow: 0 1px 4px rgba(15, 23, 42, .08); }\n.nrdb-ui-group .v-card-title { font-size: 15px; font-weight: 700; color: #312e81; }\n/* Boutons simples : fond blanc et contour fin */\n.nrdb-ui-button .v-btn, .logout { background: #fff !important; color: #4f46e5 !important; border: 1px solid #c7d2fe; border-radius: 8px; box-shadow: none !important; text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 13px; min-width: 0; }\n.nrdb-ui-button .v-btn:hover, .logout:hover { background: #eef2ff !important; }\n.se-danger .v-btn, .se-off .v-btn { color: #dc2626 !important; border-color: #fecaca !important; }\n.se-on .v-btn { color: #15803d !important; border-color: #bbf7d0 !important; }\n.logout { display: flex; align-items: center; justify-content: center; height: 100%; text-decoration: none; }\n/* Jauges compactes */\n.nrdb-ui-gauge-title { font-size: 11px !important; }\n/* Couleur du texte d'état */\n.etat-normal .nrdb-ui-text-value { color: #15803d; }\n.etat-attention .nrdb-ui-text-value { color: #d97706; }\n.etat-critique .nrdb-ui-text-value { color: #dc2626; }\n</style>",
+    "x": 210,
+    "y": 1701,
+    "wires": [
+      []
+    ],
+    "width": "2",
+    "height": "1",
+    "className": "",
+    "templateScope": "local",
+    "storeOutMessages": true,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "head": "",
+    "info": "Style de toute la page (couleurs, boutons, tailles) et lien de déconnexion.",
+    "g": "grp_A5"
+  },
+  {
+    "id": "grp_A0",
+    "type": "group",
+    "z": "tab_smartenv_s5",
+    "name": "1. Démarrage : réglages et fonctions partagés",
+    "style": {
+      "label": true,
+      "stroke": "#64748b",
+      "fill": "#64748b",
+      "fill-opacity": "0.06",
+      "color": "#0f172a"
+    },
+    "nodes": [
+      "inj_init_defaults",
+      "fn_init_state"
+    ],
+    "x": 40,
+    "y": 40,
+    "w": 1000,
+    "h": 169
+  },
+  {
+    "id": "grp_A1",
+    "type": "group",
+    "z": "tab_smartenv_s5",
+    "name": "2. Capteurs -> règles (cœur du projet)",
+    "style": {
+      "label": true,
+      "stroke": "#4f46e5",
+      "fill": "#4f46e5",
+      "fill-opacity": "0.06",
+      "color": "#0f172a"
+    },
+    "nodes": [
+      "mqtt_in_telemetry",
+      "fn_edge_rules"
+    ],
+    "x": 40,
+    "y": 239,
+    "w": 1000,
+    "h": 211
+  },
+  {
+    "id": "grp_A2",
+    "type": "group",
+    "z": "tab_smartenv_s5",
+    "name": "10. Commandes manuelles : ON / OFF / Auto",
+    "style": {
+      "label": true,
+      "stroke": "#d97706",
+      "fill": "#d97706",
+      "fill-opacity": "0.06",
+      "color": "#0f172a"
+    },
+    "nodes": [
+      "btn_b12_on",
+      "btn_b12_off",
+      "btn_b12_auto",
+      "btn_adm_on",
+      "btn_adm_off",
+      "btn_adm_auto",
+      "btn_lab_on",
+      "btn_lab_off",
+      "btn_lab_auto",
+      "fn_manual_ctrl"
+    ],
+    "x": 40,
+    "y": 480,
+    "w": 1000,
+    "h": 489
+  },
+  {
+    "id": "grp_A3",
+    "type": "group",
+    "z": "tab_smartenv_s5",
+    "name": "11. Démonstration et réinitialisation",
+    "style": {
+      "label": true,
+      "stroke": "#e11d48",
+      "fill": "#e11d48",
+      "fill-opacity": "0.06",
+      "color": "#0f172a"
+    },
+    "nodes": [
+      "ui_btn_pause",
+      "ui_btn_resume",
+      "ui_btn_spike",
+      "ui_btn_bad_json",
+      "ui_btn_reset",
+      "fn_reset_all",
+      "mqtt_out_demo"
+    ],
+    "x": 40,
+    "y": 999,
+    "w": 1000,
+    "h": 297
+  },
+  {
+    "id": "grp_A4",
+    "type": "group",
+    "z": "tab_smartenv_s5",
+    "name": "12. Seuils par salle",
+    "style": {
+      "label": true,
+      "stroke": "#0891b2",
+      "fill": "#0891b2",
+      "fill-opacity": "0.06",
+      "color": "#0f172a"
+    },
+    "nodes": [
+      "ui_drop_seuil_room",
+      "ui_sld_co2",
+      "ui_sld_temp",
+      "ui_sld_hum",
+      "fn_select_seuil_room",
+      "fn_update_co2",
+      "fn_update_temp",
+      "fn_update_hum",
+      "ui_txt_seuils"
+    ],
+    "x": 40,
+    "y": 1326,
+    "w": 1000,
+    "h": 285
+  },
+  {
+    "id": "grp_A5",
+    "type": "group",
+    "z": "tab_smartenv_s5",
+    "name": "13. Style de la page et aide",
+    "style": {
+      "label": true,
+      "stroke": "#64748b",
+      "fill": "#64748b",
+      "fill-opacity": "0.06",
+      "color": "#0f172a"
+    },
+    "nodes": [
+      "ui_tpl_style",
+      "cmt_setup"
+    ],
+    "x": 40,
+    "y": 1641,
+    "w": 1000,
+    "h": 105
+  },
+  {
+    "id": "grp_B0",
+    "type": "group",
+    "z": "tab_smartenv_s5",
+    "name": "3.1 Affichage Salle 1",
+    "style": {
+      "label": true,
+      "stroke": "#059669",
+      "fill": "#059669",
+      "fill-opacity": "0.06",
+      "color": "#0f172a"
+    },
+    "nodes": [
+      "fn_split_b12",
+      "ui_g_b12_t",
+      "ui_g_b12_h",
+      "ui_g_b12_c",
+      "ui_t_b12_e"
+    ],
+    "x": 1120,
+    "y": 40,
+    "w": 1000,
+    "h": 249
+  },
+  {
+    "id": "grp_B1",
+    "type": "group",
+    "z": "tab_smartenv_s5",
+    "name": "3.2 Affichage Salle 2",
+    "style": {
+      "label": true,
+      "stroke": "#059669",
+      "fill": "#059669",
+      "fill-opacity": "0.06",
+      "color": "#0f172a"
+    },
+    "nodes": [
+      "fn_split_adm",
+      "ui_g_adm_t",
+      "ui_g_adm_h",
+      "ui_g_adm_c",
+      "ui_t_adm_e"
+    ],
+    "x": 1120,
+    "y": 319,
+    "w": 1000,
+    "h": 249
+  },
+  {
+    "id": "grp_B2",
+    "type": "group",
+    "z": "tab_smartenv_s5",
+    "name": "3.3 Affichage Salle 3",
+    "style": {
+      "label": true,
+      "stroke": "#059669",
+      "fill": "#059669",
+      "fill-opacity": "0.06",
+      "color": "#0f172a"
+    },
+    "nodes": [
+      "fn_split_lab",
+      "ui_g_lab_t",
+      "ui_g_lab_h",
+      "ui_g_lab_c",
+      "ui_t_lab_e"
+    ],
+    "x": 1120,
+    "y": 598,
+    "w": 1000,
+    "h": 249
+  },
+  {
+    "id": "grp_B3",
+    "type": "group",
+    "z": "tab_smartenv_s5",
+    "name": "4. Ordre de ventilation automatique",
+    "style": {
+      "label": true,
+      "stroke": "#4f46e5",
+      "fill": "#4f46e5",
+      "fill-opacity": "0.06",
+      "color": "#0f172a"
+    },
+    "nodes": [
+      "rbe_cmd_filter",
+      "mqtt_out_cmd",
+      "fn_log_auto_cmd"
+    ],
+    "x": 1120,
+    "y": 877,
+    "w": 1000,
+    "h": 153
+  },
+  {
+    "id": "grp_B4",
+    "type": "group",
+    "z": "tab_smartenv_s5",
+    "name": "5. Retour d'état des ventilateurs",
+    "style": {
+      "label": true,
+      "stroke": "#059669",
+      "fill": "#059669",
+      "fill-opacity": "0.06",
+      "color": "#0f172a"
+    },
+    "nodes": [
+      "mqtt_in_act_state",
+      "fn_route_act_state",
+      "ui_v_b12",
+      "ui_v_adm",
+      "ui_v_lab"
+    ],
+    "x": 1120,
+    "y": 1060,
+    "w": 1000,
+    "h": 201
+  },
+  {
+    "id": "grp_B5",
+    "type": "group",
+    "z": "tab_smartenv_s5",
+    "name": "6. Courbe de comparaison",
+    "style": {
+      "label": true,
+      "stroke": "#7c3aed",
+      "fill": "#7c3aed",
+      "fill-opacity": "0.06",
+      "color": "#0f172a"
+    },
+    "nodes": [
+      "ui_drop_metric",
+      "fn_switch_metric",
+      "ui_chart_compare"
+    ],
+    "x": 1120,
+    "y": 1291,
+    "w": 1000,
+    "h": 105
+  },
+  {
+    "id": "grp_B6",
+    "type": "group",
+    "z": "tab_smartenv_s5",
+    "name": "7. Trame JSON & Device Shadow",
+    "style": {
+      "label": true,
+      "stroke": "#7c3aed",
+      "fill": "#7c3aed",
+      "fill-opacity": "0.06",
+      "color": "#0f172a"
+    },
+    "nodes": [
+      "ui_drop_shadow_room",
+      "fn_select_shadow_room",
+      "ui_tpl_shadow"
+    ],
+    "x": 1120,
+    "y": 1426,
+    "w": 1000,
+    "h": 105
+  },
+  {
+    "id": "grp_B7",
+    "type": "group",
+    "z": "tab_smartenv_s5",
+    "name": "8. Journal et alertes",
+    "style": {
+      "label": true,
+      "stroke": "#dc2626",
+      "fill": "#dc2626",
+      "fill-opacity": "0.06",
+      "color": "#0f172a"
+    },
+    "nodes": [
+      "ui_drop_log_filter",
+      "fn_filter_logs",
+      "ui_tpl_logs",
+      "dbg_alerts"
+    ],
+    "x": 1120,
+    "y": 1561,
+    "w": 1000,
+    "h": 153
+  },
+  {
+    "id": "grp_B8",
+    "type": "group",
+    "z": "tab_smartenv_s5",
+    "name": "9. Enregistrement PostgreSQL",
+    "style": {
+      "label": true,
+      "stroke": "#0f766e",
+      "fill": "#0f766e",
+      "fill-opacity": "0.06",
+      "color": "#0f172a"
+    },
+    "nodes": [
+      "fn_sql_cmd",
+      "pg_write"
+    ],
+    "x": 1120,
+    "y": 1744,
+    "w": 1000,
+    "h": 105
+  }
+]
