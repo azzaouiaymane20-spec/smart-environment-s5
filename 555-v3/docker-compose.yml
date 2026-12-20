@@ -1,0 +1,103 @@
+# Nom du projet : prefixe des volumes et du reseau crees par Docker
+name: smart-env
+
+# Les 4 conteneurs. Ils se joignent entre eux par leur nom (broker, postgres...)
+services:
+  # 1) Broker MQTT : recoit les messages et les redistribue aux abonnes
+  broker:
+    # Image construite a partir de mqtt/Dockerfile
+    build:
+      context: ./mqtt
+    image: smart-env-broker
+    container_name: smartenv-broker
+    # Redemarre automatiquement le conteneur apres une panne
+    restart: unless-stopped
+    # port_de_votre_PC:port_du_conteneur
+    ports:
+      - "1883:1883"
+    # Variables lues dans le fichier .env
+    environment:
+      MQTT_USER: ${MQTT_USER}
+      MQTT_PASSWORD: ${MQTT_PASSWORD}
+    # Volume : les donnees survivent a la suppression du conteneur
+    volumes:
+      - mosquitto_data:/mosquitto/data
+    # Test de sante : publie un message pour verifier que le broker repond
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_pub -h localhost -u \"$$MQTT_USER\" -P \"$$MQTT_PASSWORD\" -t health/check -m ok || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  # 2) Base de donnees : historique des mesures, alertes et commandes
+  postgres:
+    image: postgres:16-alpine
+    container_name: smartenv-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      # Accessible seulement depuis votre PC, sur le port 5433
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      # Script SQL execute une seule fois, quand la base est vide
+      - ./base/tables.sql:/docker-entrypoint-initdb.d/tables.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # 3) Node-RED : passerelle, regles automatiques et tableau de bord
+  nodered:
+    build:
+      context: ./nodered
+    image: smart-env-nodered
+    container_name: smartenv-nodered
+    restart: unless-stopped
+    # Attend que le broker et la base soient prets avant de demarrer
+    depends_on:
+      broker:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    environment:
+      TZ: Africa/Casablanca
+      MQTT_USER: ${MQTT_USER}
+      MQTT_PASSWORD: ${MQTT_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      NODERED_CREDENTIAL_SECRET: ${NODERED_CREDENTIAL_SECRET}
+      NODERED_ADMIN_USER: ${NODERED_ADMIN_USER}
+      NODERED_ADMIN_PASSWORD: ${NODERED_ADMIN_PASSWORD}
+    ports:
+      - "1880:1880"
+    volumes:
+      - nodered_data:/data
+
+  # 4) Simulateur Python : joue le role des capteurs et des ventilateurs des 3 salles
+  capteurs:
+    build:
+      context: ./capteurs
+    container_name: smartenv-capteurs
+    restart: unless-stopped
+    depends_on:
+      broker:
+        condition: service_healthy
+    environment:
+      MQTT_HOST: broker
+      MQTT_PORT: 1883
+      MQTT_USER: ${MQTT_USER}
+      MQTT_PASSWORD: ${MQTT_PASSWORD}
+      # Une mesure toutes les 5 secondes
+      PUBLISH_INTERVAL: 3
+
+# Declaration des volumes utilises plus haut
+volumes:
+  mosquitto_data:
+  pg_data:
+  nodered_data:
